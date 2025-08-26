@@ -178,11 +178,11 @@ const PDFUploader = ({ onUpload, loading }) => {
           type="file"
           accept=".pdf"
           onChange={handleFileInput}
-          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
           disabled={loading}
         />
         
-        <div className="space-y-4">
+        <div className="space-y-4 relative z-0 pointer-events-none">
           <div className="flex justify-center">
             {loading ? (
               <div className="animate-spin">
@@ -206,7 +206,7 @@ const PDFUploader = ({ onUpload, loading }) => {
           </div>
           
           {!loading && (
-            <Button variant="outline" className="mt-4">
+            <Button variant="outline" className="mt-4 pointer-events-none">
               <FileText className="w-4 h-4 mr-2" />
               Choose PDF File
             </Button>
