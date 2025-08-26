@@ -56,6 +56,7 @@ class Flowchart(BaseModel):
     nodes: List[FlowchartNode]
     connections: List[FlowchartConnection]
     created_at: datetime = Field(default_factory=datetime.utcnow)
+    metadata: Optional[dict] = None
 
 class PDFAnalysis(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
