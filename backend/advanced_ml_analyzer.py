@@ -26,10 +26,11 @@ from sklearn.manifold import TSNE
 from sentence_transformers import SentenceTransformer
 from transformers import pipeline, AutoTokenizer, AutoModel
 import torch
-from gensim.models import Word2Vec, FastText
-from gensim.summarization import summarize, keywords
-from gensim.models.ldamodel import LdaModel
-from gensim.corpora import Dictionary
+# Gensim imports commented out due to scipy compatibility issues
+# from gensim.models import Word2Vec, FastText
+# from gensim.summarization import summarize, keywords
+# from gensim.models.ldamodel import LdaModel
+# from gensim.corpora import Dictionary
 import umap
 import hdbscan
 import community
