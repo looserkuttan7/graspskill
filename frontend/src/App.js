@@ -200,7 +200,7 @@ const PDFUploader = ({ onUpload, loading }) => {
             <p className="text-gray-500">
               {loading 
                 ? 'Our AI is creating a study flowchart for you' 
-                : 'Drag and drop your PDF here, or click to browse'
+                : 'Drag and drop your PDF or TXT file here, or click to browse'
               }
             </p>
           </div>
