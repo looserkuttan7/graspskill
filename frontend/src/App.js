@@ -128,6 +128,7 @@ const FlowchartVisualization = ({ flowchart }) => {
 
 const PDFUploader = ({ onUpload, loading }) => {
   const [dragActive, setDragActive] = useState(false);
+  const [analysisType, setAnalysisType] = useState('advanced');
 
   const handleDrag = useCallback((e) => {
     e.preventDefault();
@@ -146,19 +147,87 @@ const PDFUploader = ({ onUpload, loading }) => {
     
     const files = e.dataTransfer.files;
     if (files && files[0]) {
-      onUpload(files[0]);
+      onUpload(files[0], analysisType);
     }
-  }, [onUpload]);
+  }, [onUpload, analysisType]);
 
   const handleFileInput = (e) => {
     const files = e.target.files;
     if (files && files[0]) {
-      onUpload(files[0]);
+      onUpload(files[0], analysisType);
     }
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto">
+    <div className="w-full max-w-2xl mx-auto space-y-6">
+      {/* Analysis Type Selection */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <Brain className="w-5 h-5" />
+            Choose Analysis Method
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div 
+              className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
+                analysisType === 'advanced' 
+                  ? 'border-blue-500 bg-blue-50' 
+                  : 'border-gray-200 hover:border-blue-300'
+              }`}
+              onClick={() => setAnalysisType('advanced')}
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <Sparkles className="w-5 h-5 text-purple-600" />
+                <h3 className="font-semibold text-purple-600">Advanced ML</h3>
+              </div>
+              <p className="text-sm text-gray-600">
+                Sophisticated machine learning with neural networks, semantic analysis, and graph algorithms
+              </p>
+              <Badge className="mt-2 bg-purple-100 text-purple-700">Recommended</Badge>
+            </div>
+            
+            <div 
+              className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
+                analysisType === 'traditional' 
+                  ? 'border-blue-500 bg-blue-50' 
+                  : 'border-gray-200 hover:border-blue-300'
+              }`}
+              onClick={() => setAnalysisType('traditional')}
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <Brain className="w-5 h-5 text-green-600" />
+                <h3 className="font-semibold text-green-600">Traditional ML</h3>
+              </div>
+              <p className="text-sm text-gray-600">
+                Classic NLP with spaCy, NLTK, and scikit-learn for reliable analysis
+              </p>
+              <Badge className="mt-2 bg-green-100 text-green-700">Fast</Badge>
+            </div>
+            
+            <div 
+              className={`p-4 border-2 rounded-lg cursor-pointer transition-all ${
+                analysisType === 'llm' 
+                  ? 'border-blue-500 bg-blue-50' 
+                  : 'border-gray-200 hover:border-blue-300'
+              }`}
+              onClick={() => setAnalysisType('llm')}
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <Sparkles className="w-5 h-5 text-blue-600" />
+                <h3 className="font-semibold text-blue-600">AI-Powered</h3>
+              </div>
+              <p className="text-sm text-gray-600">
+                Large language model analysis with Gemini for comprehensive understanding
+              </p>
+              <Badge className="mt-2 bg-blue-100 text-blue-700">Smart</Badge>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* File Upload Area */}
       <div 
         className={`
           relative border-2 border-dashed rounded-xl p-12 text-center
@@ -199,7 +268,7 @@ const PDFUploader = ({ onUpload, loading }) => {
             </h3>
             <p className="text-gray-500">
               {loading 
-                ? 'Our AI is creating a study flowchart for you' 
+                ? `Using ${analysisType === 'advanced' ? 'advanced ML' : analysisType === 'traditional' ? 'traditional ML' : 'AI'} analysis...` 
                 : 'Drag and drop your PDF or TXT file here, or click to browse'
               }
             </p>
