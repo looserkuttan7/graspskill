@@ -64,9 +64,9 @@ class AdvancedMLAnalyzer:
                 spacy.cli.download("en_core_web_sm")
                 self.nlp = spacy.load("en_core_web_sm")
             
-            # Add advanced components to spaCy pipeline
-            if "textcat" not in self.nlp.pipe_names:
-                self.nlp.add_pipe("textcat", last=True)
+            # Skip adding textcat component as it requires specific configuration
+            # if "textcat" not in self.nlp.pipe_names:
+            #     self.nlp.add_pipe("textcat", last=True)
             
             # Initialize sentence transformer for semantic embeddings
             self.logger.info("Loading sentence transformer model...")
