@@ -288,7 +288,7 @@ function App() {
     }
   };
 
-  const handleFileUpload = async (file) => {
+  const handleFileUpload = async (file, analysisType = 'llm') => {
     setLoading(true);
     setError(null);
     
@@ -296,7 +296,20 @@ function App() {
       const formData = new FormData();
       formData.append('file', file);
       
-      const response = await axios.post(`${API}/analyze-pdf`, formData, {
+      // Choose endpoint based on analysis type
+      let endpoint;
+      switch(analysisType) {
+        case 'advanced':
+          endpoint = `${API}/analyze-pdf-advanced`;
+          break;
+        case 'traditional':
+          endpoint = `${API}/analyze-pdf-traditional`;
+          break;
+        default:
+          endpoint = `${API}/analyze-pdf`;
+      }
+      
+      const response = await axios.post(endpoint, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
