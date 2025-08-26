@@ -136,11 +136,11 @@ frontend:
     file: "App.js"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: true
           agent: "main"
-          comment: "React frontend with upload, visualization, and history features working"
+          comment: "Enhanced React frontend with analysis method selection (Advanced ML, Traditional ML, AI-Powered) and improved UI for showcasing sophisticated ML capabilities"
 
 metadata:
   created_by: "main_agent"
