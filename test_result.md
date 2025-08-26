@@ -101,3 +101,60 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "without using any llm, cant we use python,machinelearning something like sophosticated codes that specifically design to understand the pdf and create flowcharts? use most advanced coding any level of advance or complex is okay"
+
+backend:
+  - task: "Advanced Traditional ML PDF Analysis"
+    implemented: true
+    working: true
+    file: "traditional_ml_analyzer.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Current implementation uses spaCy, NLTK, scikit-learn for basic NLP analysis. Needs significant enhancement with advanced ML techniques."
+
+  - task: "Backend API Endpoints"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "FastAPI backend with both LLM and traditional ML endpoints working"
+
+frontend:
+  - task: "PDF Upload and Flowchart Visualization"
+    implemented: true
+    working: true
+    file: "App.js"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "React frontend with upload, visualization, and history features working"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 0
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Enhanced Advanced Traditional ML PDF Analysis"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+      message: "Current app has basic traditional ML approach. User wants most advanced ML techniques without LLMs. Planning significant enhancements to traditional_ml_analyzer.py with advanced NLP, graph algorithms, embeddings, and sophisticated document understanding."
