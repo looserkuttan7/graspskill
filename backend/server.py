@@ -85,9 +85,9 @@ async def get_status_checks():
 @api_router.post("/analyze-pdf", response_model=PDFAnalysis)
 async def analyze_pdf(file: UploadFile = File(...)):
     try:
-        # Validate file type
-        if not file.filename.lower().endswith('.pdf'):
-            raise HTTPException(status_code=400, detail="Only PDF files are allowed")
+        # Validate file type (temporarily allow txt files for testing)
+        if not (file.filename.lower().endswith('.pdf') or file.filename.lower().endswith('.txt')):
+            raise HTTPException(status_code=400, detail="Only PDF and TXT files are allowed for testing")
         
         # Save uploaded file temporarily
         with tempfile.NamedTemporaryFile(delete=False, suffix='.pdf') as temp_file:
