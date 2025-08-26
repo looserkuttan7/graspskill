@@ -178,7 +178,8 @@ async def analyze_pdf_advanced(file: UploadFile = File(...)):
             flowchart = Flowchart(
                 title=analysis_result['flowchart']['title'],
                 nodes=flowchart_nodes,
-                connections=flowchart_connections
+                connections=flowchart_connections,
+                metadata=analysis_result['flowchart'].get('metadata', {})
             )
 
             # Create PDF analysis object
