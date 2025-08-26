@@ -110,11 +110,17 @@ async def analyze_pdf(file: UploadFile = File(...)):
                 system_message="You are an expert at analyzing documents and creating educational flowcharts. Create clear, study-friendly flowcharts that help students understand complex content easily."
             ).with_model("gemini", "gemini-2.0-flash")
 
-            # Create file content object
-            pdf_file = FileContentWithMimeType(
-                file_path=temp_file_path,
-                mime_type="application/pdf"
-            )
+            # Create file content object (use appropriate mime type)
+            if file.filename.lower().endswith('.txt'):
+                file_content = FileContentWithMimeType(
+                    file_path=temp_file_path,
+                    mime_type="text/plain"
+                )
+            else:
+                file_content = FileContentWithMimeType(
+                    file_path=temp_file_path,
+                    mime_type="application/pdf"
+                )
 
             # Create analysis prompt
             analysis_prompt = """
@@ -160,7 +166,7 @@ async def analyze_pdf(file: UploadFile = File(...)):
             # Send message with PDF attachment
             user_message = UserMessage(
                 text=analysis_prompt,
-                file_contents=[pdf_file]
+                file_contents=[file_content]
             )
 
             response = await chat.send_message(user_message)
