@@ -219,6 +219,197 @@ class QuickGraspAPITester:
             print(f"Error in invalid file test: {e}")
             return False
 
+    def test_traditional_ml_analysis(self):
+        """Test traditional ML PDF analysis endpoint"""
+        # Use the provided test document
+        test_doc_path = "/app/test_document.txt"
+        
+        if not os.path.exists(test_doc_path):
+            print("❌ Test document not found at /app/test_document.txt")
+            return False
+            
+        try:
+            with open(test_doc_path, 'rb') as f:
+                files = {'file': ('test_document.txt', f, 'text/plain')}
+                success, response = self.run_test(
+                    "Traditional ML Analysis",
+                    "POST",
+                    "analyze-pdf-traditional",
+                    200,
+                    files=files
+                )
+                
+                if success:
+                    # Verify response structure
+                    required_fields = ['id', 'filename', 'title', 'summary', 'flowchart']
+                    for field in required_fields:
+                        if field not in response:
+                            print(f"❌ Missing required field: {field}")
+                            return False
+                    
+                    # Verify flowchart structure
+                    flowchart = response.get('flowchart', {})
+                    if 'nodes' not in flowchart or 'connections' not in flowchart:
+                        print("❌ Invalid flowchart structure")
+                        return False
+                    
+                    print(f"✅ Traditional ML analysis created {len(flowchart.get('nodes', []))} nodes")
+                    print(f"✅ Traditional ML analysis created {len(flowchart.get('connections', []))} connections")
+                    
+                return success
+                
+        except Exception as e:
+            print(f"❌ Error in traditional ML test: {e}")
+            return False
+
+    def test_advanced_ml_analysis(self):
+        """Test advanced ML PDF analysis endpoint with sophisticated features"""
+        # Use the provided test document
+        test_doc_path = "/app/test_document.txt"
+        
+        if not os.path.exists(test_doc_path):
+            print("❌ Test document not found at /app/test_document.txt")
+            return False
+            
+        try:
+            with open(test_doc_path, 'rb') as f:
+                files = {'file': ('test_document.txt', f, 'text/plain')}
+                success, response = self.run_test(
+                    "Advanced ML Analysis",
+                    "POST",
+                    "analyze-pdf-advanced",
+                    200,
+                    files=files
+                )
+                
+                if success:
+                    # Verify response structure
+                    required_fields = ['id', 'filename', 'title', 'summary', 'flowchart']
+                    for field in required_fields:
+                        if field not in response:
+                            print(f"❌ Missing required field: {field}")
+                            return False
+                    
+                    # Verify flowchart structure
+                    flowchart = response.get('flowchart', {})
+                    if 'nodes' not in flowchart or 'connections' not in flowchart:
+                        print("❌ Invalid flowchart structure")
+                        return False
+                    
+                    # Verify advanced ML features in metadata
+                    metadata = flowchart.get('metadata', {})
+                    expected_methods = ['advanced_nlp', 'topic_modeling', 'graph_algorithms', 'semantic_embeddings']
+                    analysis_methods = metadata.get('analysis_methods', [])
+                    
+                    print(f"✅ Advanced ML analysis created {len(flowchart.get('nodes', []))} nodes")
+                    print(f"✅ Advanced ML analysis created {len(flowchart.get('connections', []))} connections")
+                    print(f"✅ Analysis methods used: {analysis_methods}")
+                    
+                    # Check if advanced methods are present
+                    methods_found = 0
+                    for method in expected_methods:
+                        if method in analysis_methods:
+                            methods_found += 1
+                            print(f"✅ Advanced method confirmed: {method}")
+                    
+                    if methods_found < 3:
+                        print(f"⚠️  Only {methods_found}/{len(expected_methods)} advanced methods detected")
+                    
+                    # Verify title contains "Advanced ML"
+                    if "Advanced ML" not in flowchart.get('title', ''):
+                        print("⚠️  Flowchart title doesn't indicate advanced ML analysis")
+                    
+                    # Check for sophisticated node types
+                    nodes = flowchart.get('nodes', [])
+                    node_types = set(node.get('type', '') for node in nodes)
+                    print(f"✅ Node types found: {list(node_types)}")
+                    
+                    # Verify connections have relationships
+                    connections = flowchart.get('connections', [])
+                    connections_with_labels = [c for c in connections if c.get('label')]
+                    print(f"✅ Connections with relationship labels: {len(connections_with_labels)}/{len(connections)}")
+                    
+                    return True
+                
+                return success
+                
+        except Exception as e:
+            print(f"❌ Error in advanced ML test: {e}")
+            return False
+
+    def test_ml_comparison(self):
+        """Compare traditional vs advanced ML analysis results"""
+        test_doc_path = "/app/test_document.txt"
+        
+        if not os.path.exists(test_doc_path):
+            print("❌ Test document not found for comparison")
+            return False
+        
+        try:
+            traditional_result = None
+            advanced_result = None
+            
+            # Test traditional ML
+            with open(test_doc_path, 'rb') as f:
+                files = {'file': ('test_document.txt', f, 'text/plain')}
+                success, traditional_result = self.run_test(
+                    "Traditional ML for Comparison",
+                    "POST",
+                    "analyze-pdf-traditional",
+                    200,
+                    files=files
+                )
+                
+                if not success:
+                    print("❌ Traditional ML analysis failed for comparison")
+                    return False
+            
+            # Test advanced ML
+            with open(test_doc_path, 'rb') as f:
+                files = {'file': ('test_document.txt', f, 'text/plain')}
+                success, advanced_result = self.run_test(
+                    "Advanced ML for Comparison",
+                    "POST",
+                    "analyze-pdf-advanced",
+                    200,
+                    files=files
+                )
+                
+                if not success:
+                    print("❌ Advanced ML analysis failed for comparison")
+                    return False
+            
+            # Compare results
+            print("\n🔍 COMPARISON ANALYSIS:")
+            print("=" * 50)
+            
+            # Compare node counts
+            trad_nodes = len(traditional_result.get('flowchart', {}).get('nodes', []))
+            adv_nodes = len(advanced_result.get('flowchart', {}).get('nodes', []))
+            print(f"Nodes - Traditional: {trad_nodes}, Advanced: {adv_nodes}")
+            
+            # Compare connection counts
+            trad_conns = len(traditional_result.get('flowchart', {}).get('connections', []))
+            adv_conns = len(advanced_result.get('flowchart', {}).get('connections', []))
+            print(f"Connections - Traditional: {trad_conns}, Advanced: {adv_conns}")
+            
+            # Compare titles
+            trad_title = traditional_result.get('flowchart', {}).get('title', '')
+            adv_title = advanced_result.get('flowchart', {}).get('title', '')
+            print(f"Traditional title: {trad_title}")
+            print(f"Advanced title: {adv_title}")
+            
+            # Check for advanced metadata
+            adv_metadata = advanced_result.get('flowchart', {}).get('metadata', {})
+            if adv_metadata:
+                print(f"Advanced metadata keys: {list(adv_metadata.keys())}")
+            
+            return True
+            
+        except Exception as e:
+            print(f"❌ Error in ML comparison: {e}")
+            return False
+
 def main():
     print("🚀 Starting QuickGrasp API Tests")
     print("=" * 50)
