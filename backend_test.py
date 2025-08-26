@@ -297,9 +297,9 @@ class QuickGraspAPITester:
                         return False
                     
                     # Verify advanced ML features in metadata
-                    metadata = flowchart.get('metadata', {})
+                    flowchart_metadata = flowchart.get('metadata', {})
                     expected_methods = ['advanced_nlp', 'topic_modeling', 'graph_algorithms', 'semantic_embeddings']
-                    analysis_methods = metadata.get('analysis_methods', [])
+                    analysis_methods = flowchart_metadata.get('analysis_methods', [])
                     
                     print(f"✅ Advanced ML analysis created {len(flowchart.get('nodes', []))} nodes")
                     print(f"✅ Advanced ML analysis created {len(flowchart.get('connections', []))} connections")
@@ -314,6 +314,8 @@ class QuickGraspAPITester:
                     
                     if methods_found < 3:
                         print(f"⚠️  Only {methods_found}/{len(expected_methods)} advanced methods detected")
+                    else:
+                        print(f"✅ All {methods_found}/{len(expected_methods)} advanced methods confirmed!")
                     
                     # Verify title contains "Advanced ML"
                     if "Advanced ML" not in flowchart.get('title', ''):
