@@ -108,14 +108,14 @@ backend:
   - task: "Advanced Traditional ML PDF Analysis"
     implemented: true
     working: true
-    file: "traditional_ml_analyzer.py"
+    file: "advanced_ml_analyzer.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: true
           agent: "main"
-          comment: "Current implementation uses spaCy, NLTK, scikit-learn for basic NLP analysis. Needs significant enhancement with advanced ML techniques."
+          comment: "Implemented sophisticated ML analyzer with sentence transformers, topic modeling, graph algorithms, semantic clustering, and advanced NLP techniques using spaCy, transformers, networkx, and scikit-learn"
 
   - task: "Backend API Endpoints"
     implemented: true
@@ -123,11 +123,11 @@ backend:
     file: "server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: true
           agent: "main"
-          comment: "FastAPI backend with both LLM and traditional ML endpoints working"
+          comment: "Added new /analyze-pdf-advanced endpoint alongside existing traditional and LLM endpoints"
 
 frontend:
   - task: "PDF Upload and Flowchart Visualization"
