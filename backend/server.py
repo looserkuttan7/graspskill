@@ -82,6 +82,66 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
+@api_router.post("/analyze-pdf-traditional", response_model=PDFAnalysis)
+async def analyze_pdf_traditional(file: UploadFile = File(...)):
+    """Analyze PDF using traditional ML methods (no LLM required)"""
+    try:
+        # Validate file type (temporarily allow txt files for testing)
+        if not (file.filename.lower().endswith('.pdf') or file.filename.lower().endswith('.txt')):
+            raise HTTPException(status_code=400, detail="Only PDF and TXT files are allowed for testing")
+        
+        # Save uploaded file temporarily
+        with tempfile.NamedTemporaryFile(delete=False, suffix=f'.{file.filename.split(".")[-1]}') as temp_file:
+            content = await file.read()
+            temp_file.write(content)
+            temp_file_path = temp_file.name
+
+        try:
+            # Import traditional analyzer
+            from traditional_ml_analyzer import TraditionalMLAnalyzer
+            
+            # Initialize analyzer
+            analyzer = TraditionalMLAnalyzer()
+            
+            # Analyze document
+            analysis_result = analyzer.analyze_document(temp_file_path, file.filename)
+            
+            # Create flowchart object
+            flowchart_nodes = [
+                FlowchartNode(**node) for node in analysis_result['flowchart']['nodes']
+            ]
+            flowchart_connections = [
+                FlowchartConnection(**conn) for conn in analysis_result['flowchart']['connections']
+            ]
+            
+            flowchart = Flowchart(
+                title=analysis_result['flowchart']['title'],
+                nodes=flowchart_nodes,
+                connections=flowchart_connections
+            )
+
+            # Create PDF analysis object
+            pdf_analysis = PDFAnalysis(
+                filename=file.filename,
+                title=analysis_result['title'],
+                summary=analysis_result['summary'],
+                flowchart=flowchart
+            )
+
+            # Save to database  
+            analysis_dict = pdf_analysis.dict()
+            await db.pdf_analyses.insert_one(analysis_dict)
+
+            return pdf_analysis
+
+        finally:
+            # Clean up temporary file
+            os.unlink(temp_file_path)
+
+    except Exception as e:
+        logger.error(f"Error analyzing PDF with traditional ML: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error analyzing PDF: {str(e)}")
+
 @api_router.post("/analyze-pdf", response_model=PDFAnalysis)
 async def analyze_pdf(file: UploadFile = File(...)):
     try:
