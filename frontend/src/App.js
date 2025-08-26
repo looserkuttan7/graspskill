@@ -176,7 +176,7 @@ const PDFUploader = ({ onUpload, loading }) => {
       >
         <input
           type="file"
-          accept=".pdf"
+          accept=".pdf,.txt"
           onChange={handleFileInput}
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
           disabled={loading}
