@@ -402,9 +402,17 @@ class QuickGraspAPITester:
             print(f"Advanced title: {adv_title}")
             
             # Check for advanced metadata
-            adv_metadata = advanced_result.get('flowchart', {}).get('metadata', {})
-            if adv_metadata:
-                print(f"Advanced metadata keys: {list(adv_metadata.keys())}")
+            adv_flowchart_metadata = advanced_result.get('flowchart', {}).get('metadata', {})
+            if adv_flowchart_metadata:
+                print(f"Advanced flowchart metadata keys: {list(adv_flowchart_metadata.keys())}")
+                analysis_methods = adv_flowchart_metadata.get('analysis_methods', [])
+                if analysis_methods:
+                    print(f"Advanced analysis methods: {analysis_methods}")
+            
+            # Check for overall analysis metadata
+            adv_analysis_metadata = advanced_result.get('metadata', {})
+            if adv_analysis_metadata:
+                print(f"Advanced analysis metadata keys: {list(adv_analysis_metadata.keys())}")
             
             return True
             
