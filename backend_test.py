@@ -411,7 +411,7 @@ class QuickGraspAPITester:
             return False
 
 def main():
-    print("🚀 Starting QuickGrasp API Tests")
+    print("🚀 Starting QuickGrasp Advanced ML API Tests")
     print("=" * 50)
     
     # Setup
@@ -421,7 +421,10 @@ def main():
     tests = [
         ("Root Endpoint", tester.test_root_endpoint),
         ("Status Endpoints", tester.test_status_endpoints),
-        ("PDF Analysis", tester.test_pdf_analysis),
+        ("Traditional ML Analysis", tester.test_traditional_ml_analysis),
+        ("Advanced ML Analysis", tester.test_advanced_ml_analysis),
+        ("ML Methods Comparison", tester.test_ml_comparison),
+        ("PDF Analysis (Legacy)", tester.test_pdf_analysis),
         ("Get All Analyses", tester.test_get_analyses),
         ("Get Specific Analysis", tester.test_get_specific_analysis),
         ("Delete Analysis", tester.test_delete_analysis),
