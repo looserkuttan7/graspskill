@@ -6,7 +6,7 @@ import os
 from datetime import datetime
 
 class QuickGraspAPITester:
-    def __init__(self, base_url="https://quickgrasp.preview.emergentagent.com"):
+    def __init__(self, base_url="https://doc2flowchart.preview.emergentagent.com"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.tests_run = 0
