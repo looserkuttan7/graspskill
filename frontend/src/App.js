@@ -427,8 +427,8 @@ function App() {
             </h1>
           </div>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Transform your PDFs into interactive study flowcharts. 
-            Understand complex content visually and study more effectively.
+            Transform your PDFs into interactive study flowcharts using advanced machine learning. 
+            Choose from sophisticated neural networks, traditional ML, or AI-powered analysis.
           </p>
         </div>
 
