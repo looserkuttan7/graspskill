@@ -208,7 +208,7 @@ const PDFUploader = ({ onUpload, loading }) => {
           {!loading && (
             <Button variant="outline" className="mt-4 pointer-events-none">
               <FileText className="w-4 h-4 mr-2" />
-              Choose PDF File
+              Choose PDF or TXT File
             </Button>
           )}
         </div>
